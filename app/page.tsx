@@ -150,6 +150,22 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* WHAT'S BREWING TEASER */}
+      <section className="border-y border-chocolate/10 bg-cream-soft/60">
+        <Link
+          href="/whats-brewing/"
+          className="mx-auto flex min-h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
+        >
+          <span className="truncate">
+            <span className="font-display">What&rsquo;s Brewing</span>
+            <span className="text-espresso"> — events &amp; stories from the terrace</span>
+          </span>
+          <span aria-hidden="true" className="shrink-0 font-semibold">
+            →
+          </span>
+        </Link>
+      </section>
+
       {/* HOURS & LOCATION STRIP */}
       <section className="bg-chocolate py-12 text-cream">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center">

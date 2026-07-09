@@ -1,8 +1,8 @@
 import { site, whatsappHref, directionsHref } from "@/data/site";
 
 /**
- * Mobile-only sticky action bar: Call · WhatsApp · Directions.
- * Hidden on md+ where the header CTA takes over.
+ * Mobile/tablet sticky action bar: Call · WhatsApp · Directions.
+ * Hidden on lg+ where the header CTA takes over.
  */
 export default function StickyCtaBar() {
   const actions = [
@@ -11,7 +11,7 @@ export default function StickyCtaBar() {
     { href: directionsHref(), label: "Directions", external: true },
   ];
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-chocolate/15 bg-chocolate text-cream md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-chocolate/15 bg-chocolate text-cream lg:hidden">
       <nav className="mx-auto flex max-w-lg" aria-label="Quick actions">
         {actions.map((a, i) => (
           <a

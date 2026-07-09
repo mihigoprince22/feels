@@ -10,6 +10,7 @@ const nav = [
   { href: "/", label: "Home" },
   { href: "/menu/", label: "Menu" },
   { href: "/gallery/", label: "Gallery" },
+  { href: "/whats-brewing/", label: "What's Brewing" },
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Find Us" },
 ];
@@ -36,13 +37,13 @@ export default function Header() {
           <Wordmark className="text-3xl" />
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`flex min-h-11 items-center rounded-full px-4 text-[15px] font-medium transition-colors hover:bg-cream-soft ${
+              className={`flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-[15px] font-medium transition-colors hover:bg-cream-soft lg:px-4 ${
                 isActive(item.href) ? "underline decoration-2 underline-offset-8" : ""
               }`}
             >
@@ -53,7 +54,7 @@ export default function Header() {
             href={whatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-3 flex min-h-11 items-center rounded-full bg-chocolate px-5 font-semibold text-cream transition-colors hover:bg-chocolate-deep"
+            className="ml-3 flex min-h-11 items-center whitespace-nowrap rounded-full bg-chocolate px-5 font-semibold text-cream transition-colors hover:bg-chocolate-deep"
           >
             Book a table
           </a>
@@ -65,7 +66,7 @@ export default function Header() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-cream-soft md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-cream-soft lg:hidden"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             {open ? (
@@ -81,7 +82,7 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="Main"
-          className="border-t border-chocolate/10 bg-cream px-4 pb-6 pt-2 md:hidden"
+          className="border-t border-chocolate/10 bg-cream px-4 pb-6 pt-2 lg:hidden"
         >
           {nav.map((item) => (
             <Link

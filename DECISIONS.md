@@ -78,6 +78,33 @@ Nothing invented: no reviews, no awards, no Facebook/X links are shown anywhere.
 - WhatsApp booking message pre-fills: "Hello Feels! I'd like to book a table.
   Name: ___ · Date: ___ · Time: ___ · Guests: ___" → *Happy with the wording?*
 
+## What's Brewing section (added 2026-07-09)
+
+- **Anchored sub-sections, not JS tabs.** Events/Stories are anchor-linked
+  sections with pill navigation — works without JavaScript, no tab state to
+  break. Conservative default.
+- **Stories render as cards only** (title, date, excerpt, image). Individual
+  story pages (`/whats-brewing/<slug>/`) are deliberately deferred until real
+  content exists; the markdown body is stored and documented so nothing is
+  wasted. → *Tell me when you want full story pages.*
+- **Event JSON-LD**: emitted only when `events.json` has `status: "upcoming"`
+  entries. `startDate` assumes Kigali time (UTC+2, no DST) when a `time` like
+  "7:00 PM" is present; date-only otherwise.
+- **Upcoming/past is a manual flag** (`status`), not computed from today's
+  date — the site is fully static, so auto-expiry would silently go stale
+  between deploys. Flipping the flag is part of the content workflow
+  (documented in CONTENT-GUIDE.md).
+- **Event/story images must be manifest paths** (from `data/images.ts`). An
+  unknown path renders the card without an image rather than crashing or
+  showing a broken img. Alt text comes from the curated manifest.
+- **Nav breakpoint moved md→lg**: with 6 items + CTA the desktop nav wrapped
+  at 768px, so the hamburger (and bottom CTA bar) now covers up to 1023px.
+  Desktop nav verified single-line at ≥1024px.
+- Coming-soon imagery: candlelit dinner (events) and latte art (stories),
+  both from the existing extracted library. OG image: candlelit steak & wine.
+- Frontmatter parsing is a ~20-line dependency-free parser (flat key: value
+  only) — no gray-matter/remark added. Keep frontmatter simple.
+
 ## Questions needing answers (summary)
 
 1. Jack Daniel bottle 85,000 — correct?

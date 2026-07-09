@@ -4,7 +4,7 @@ import { site, whatsappHref, directionsHref } from "@/data/site";
 
 export default function Footer() {
   return (
-    <footer className="mt-20 bg-chocolate pb-24 text-cream md:pb-10">
+    <footer className="mt-20 bg-chocolate pb-24 text-cream lg:pb-10">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
           <Wordmark className="text-4xl" />
@@ -76,6 +76,14 @@ export default function Footer() {
                 className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-cream"
               >
                 See the full menu
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/whats-brewing/"
+                className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-cream"
+              >
+                What&rsquo;s brewing at Feels →
               </Link>
             </li>
           </ul>
