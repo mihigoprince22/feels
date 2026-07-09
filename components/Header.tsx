@@ -1,0 +1,110 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import Wordmark from "./Wordmark";
+import { whatsappHref } from "@/data/site";
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/menu/", label: "Menu" },
+  { href: "/gallery/", label: "Gallery" },
+  { href: "/about/", label: "About" },
+  { href: "/contact/", label: "Find Us" },
+];
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href.replace(/\/$/, ""));
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-chocolate/10 bg-cream/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <Link
+          href="/"
+          className="flex min-h-11 items-center"
+          aria-label="Feels — home"
+        >
+          <Wordmark className="text-3xl" />
+        </Link>
+
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+          {nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`flex min-h-11 items-center rounded-full px-4 text-[15px] font-medium transition-colors hover:bg-cream-soft ${
+                isActive(item.href) ? "underline decoration-2 underline-offset-8" : ""
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href={whatsappHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-3 flex min-h-11 items-center rounded-full bg-chocolate px-5 font-semibold text-cream transition-colors hover:bg-chocolate-deep"
+          >
+            Book a table
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-cream-soft md:hidden"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            {open ? (
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            ) : (
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            )}
+          </svg>
+        </button>
+      </div>
+
+      {open && (
+        <nav
+          id="mobile-nav"
+          aria-label="Main"
+          className="border-t border-chocolate/10 bg-cream px-4 pb-6 pt-2 md:hidden"
+        >
+          {nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`flex min-h-12 items-center border-b border-chocolate/10 text-lg ${
+                isActive(item.href) ? "font-bold" : "font-medium"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href={whatsappHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-chocolate px-5 font-semibold text-cream"
+          >
+            Book a table on WhatsApp
+          </a>
+        </nav>
+      )}
+    </header>
+  );
+}

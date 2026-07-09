@@ -1,0 +1,399 @@
+{
+  "currency": "RWF",
+  "tagline": "Where every bite and sip feels like home",
+  "sections": [
+    {
+      "id": "drinks",
+      "title": "Drinks",
+      "categories": [
+        {
+          "id": "coffee-espresso",
+          "title": "Coffee & Espresso",
+          "note": "Enjoy our coffee as it is hand-roasted with full of love",
+          "items": [
+            { "name": "Espresso", "variants": [ { "label": "Single", "price": 1500 }, { "label": "Double", "price": 2000 } ] },
+            { "name": "Americano", "price": 2500 },
+            { "name": "Macchiato", "price": 2000 },
+            { "name": "Cortado", "price": 3000 },
+            { "name": "Cappuccino", "price": 3000 },
+            { "name": "Café Latte", "price": 3000 },
+            { "name": "Mocha", "price": 3500 },
+            { "name": "Vanilla Latte", "price": 3500 },
+            { "name": "Caramel Macchiato", "price": 3500 },
+            { "name": "Cinnamon Latte", "price": 3500 },
+            { "name": "Extra shot", "price": 1000, "group": "Additions" },
+            { "name": "Syrup", "price": 1000, "group": "Additions", "description": "Vanilla, Caramel and Cinnamon" }
+          ]
+        },
+        {
+          "id": "tea-chocolate",
+          "title": "Tea & Chocolate",
+          "items": [
+            { "name": "African tea", "price": 2500 },
+            { "name": "English tea", "price": 2500 },
+            { "name": "Spiced tea", "price": 3000 },
+            { "name": "Herbal Tea", "price": 2500 },
+            { "name": "Feels Formula", "price": 3500 },
+            { "name": "Hot Chocolate", "price": 3000 }
+          ]
+        },
+        {
+          "id": "iced-coffee",
+          "title": "Iced Coffee",
+          "items": [
+            { "name": "Iced Americano", "price": 3000 },
+            { "name": "Iced Latte", "price": 3500 },
+            { "name": "Iced Vanilla Latte", "price": 3700 },
+            { "name": "Iced Mocha", "price": 3700 },
+            { "name": "Iced Caramel Macchiato", "price": 3700 },
+            { "name": "Iced Cinnamon Latte", "price": 3700 }
+          ]
+        },
+        {
+          "id": "iced-tea",
+          "title": "Iced Tea",
+          "items": [
+            { "name": "Take me to Feels", "price": 3000 },
+            { "name": "Flavored Iced tea", "price": 2500, "description": "Your choice of passion or pineapple" },
+            { "name": "Iced Herbal Tea", "price": 2500, "description": "Your choice of peppermint or green tea" },
+            { "name": "Iced tea black", "price": 2500 },
+            { "name": "Iced Lemon & Ginger", "price": 2500 }
+          ]
+        },
+        {
+          "id": "lemonades",
+          "title": "Freshly Squeezed Lemonades",
+          "items": [
+            { "name": "Tree Tomatoes Lemonade", "price": 2500 },
+            { "name": "Classic Lemonade", "price": 2500 },
+            { "name": "Strawberry Lemonade", "price": 3000 }
+          ]
+        },
+        {
+          "id": "fresh-juices",
+          "title": "Fresh Juices",
+          "items": [
+            { "name": "Mango Juice", "price": 4000 },
+            { "name": "Passion Juice", "price": 3500 },
+            { "name": "Pineapple Juice", "price": 3500 },
+            { "name": "Orange Juice", "price": 4500 },
+            { "name": "Minty Orange", "price": 3500 },
+            { "name": "Tropical Juice", "price": 4000 }
+          ]
+        },
+        {
+          "id": "smoothies",
+          "title": "Fruity Super Smoothies",
+          "items": [
+            { "name": "Mango Berry", "price": 4500, "description": "Mango, vanilla yogurt" },
+            { "name": "Banana Smoothie", "price": 4500, "description": "Vanilla yogurt, banana" },
+            { "name": "Green detox Smoothie", "price": 4500, "description": "Spinach blended with ginger, mango, lemon, pineapple and banana" },
+            { "name": "Tropical Smoothie", "price": 4500, "description": "Vanilla yogurt, mango, banana and strawberry" },
+            { "name": "Chocolate Twist", "price": 4500, "description": "Chocolate ice cream, peanut, banana" }
+          ]
+        },
+        {
+          "id": "shakes",
+          "title": "Feels Shakes",
+          "items": [
+            { "name": "Vanilla Shake", "price": 5000 },
+            { "name": "Chocolate Shake", "price": 5000 },
+            { "name": "Strawberry Shake", "price": 5000 },
+            { "name": "Tropical Shake", "price": 5500 },
+            { "name": "Banana Shake", "price": 5500 },
+            { "name": "Mango Shake", "price": 5500 },
+            { "name": "Espresso Shake", "price": 5500 },
+            { "name": "Mocha Shake", "price": 5000 }
+          ]
+        },
+        {
+          "id": "ice-creams",
+          "title": "Ice Creams",
+          "note": "Vanilla, Chocolate and Strawberry",
+          "items": [
+            { "name": "Single Scoop", "price": 1500 },
+            { "name": "Double Scoops", "price": 2500 },
+            { "name": "Triple Scoops", "price": 4000 }
+          ]
+        },
+        {
+          "id": "alcoholic-cocktails",
+          "title": "Alcoholic Cocktails",
+          "items": [
+            { "name": "Lime Berry", "price": 7000, "description": "Frozen strawberry, lemon juice, rum" },
+            { "name": "Feels Choice", "price": 8000, "description": "Gin, vodka, triple sec, lemon juice, sugar and tonic" },
+            { "name": "Gin Fiz", "price": 7000, "description": "Gin, lemon juice, syrup and soda water" },
+            { "name": "Feels Mojito", "price": 7500, "description": "Rum, gin, lemon, mint, syrup and soda water" },
+            { "name": "Gin Tonic", "price": 7500 },
+            { "name": "Long Island", "price": 10000, "description": "Gin, triple sec, vodka, tequila, rum and Coke" },
+            { "name": "Passion Fruit Margarita", "price": 10000, "description": "Passion juice, tequila, triple sec, vodka and lemon juice" },
+            { "name": "Dawa", "price": 10000, "description": "Vodka, honey, lemon juice" },
+            { "name": "Take me to Feels", "price": 10000, "description": "Jameson, orange juice, lemon juice" }
+          ]
+        },
+        {
+          "id": "non-alcoholic-cocktails",
+          "title": "Non-Alcoholic Cocktails",
+          "items": [
+            { "name": "Virgin Mojito", "price": 5000, "description": "Sparkling water, minty leaves, lemon juice and syrup" },
+            { "name": "Passion Punch", "price": 5000, "description": "Passion juice, lemon juice and Sprite" },
+            { "name": "Spocungam Passionade", "price": 6000, "description": "Passion juice, lemon juice and Fiesta" }
+          ]
+        },
+        {
+          "id": "wine",
+          "title": "Wine",
+          "items": [
+            { "name": "White Wine", "price": 7000 },
+            { "name": "Red Wine", "price": 7000 }
+          ]
+        },
+        {
+          "id": "beers",
+          "title": "Beers",
+          "items": [
+            { "name": "Heineken", "price": 2000 },
+            { "name": "Amstel", "price": 2000 },
+            { "name": "Mutziq", "price": 1500 }
+          ]
+        },
+        {
+          "id": "liquor-whisky",
+          "title": "Liquor & Whisky",
+          "items": [
+            { "name": "Vodka", "variants": [ { "label": "Shot", "price": 3500 }, { "label": "Bottle", "price": 55000 } ] },
+            { "name": "Tequila Camino", "variants": [ { "label": "Shot", "price": 3500 }, { "label": "Bottle", "price": 55000 } ] },
+            { "name": "Gordons gin", "variants": [ { "label": "Shot", "price": 3500 }, { "label": "Bottle", "price": 55000 } ] },
+            { "name": "Jack Daniel", "variants": [ { "label": "Shot", "price": 4500 }, { "label": "Bottle", "price": 85000 } ] },
+            { "name": "Jameson", "variants": [ { "label": "Shot", "price": 4000 }, { "label": "Bottle", "price": 60000 } ] },
+            { "name": "Jameson black barrel", "variants": [ { "label": "Shot", "price": 4500 }, { "label": "Bottle", "price": 80000 } ] },
+            { "name": "Chivas Regal", "variants": [ { "label": "Shot", "price": 5000 }, { "label": "Bottle", "price": 90000 } ] }
+          ]
+        },
+        {
+          "id": "soda-water",
+          "title": "Soda & Water",
+          "items": [
+            { "name": "Water", "price": 1000 },
+            { "name": "Soda", "price": 1000 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakfast",
+      "title": "Breakfast",
+      "categories": [
+        {
+          "id": "breakfast-mains",
+          "title": "Breakfast",
+          "items": [
+            { "name": "Rolex", "price": 3500 },
+            { "name": "Crêpes", "price": 5000 },
+            { "name": "Pancake", "price": 7000 },
+            { "name": "French Toast", "price": 3500 },
+            { "name": "Egg & Toast", "price": 3000 },
+            { "name": "Avocado & Toast", "price": 2500 },
+            { "name": "Ham & cheese Sandwich", "price": 5000 },
+            { "name": "Eggs & Croissant", "price": 5000, "description": "Eggs, cheese and sausage or bacon" },
+            { "name": "Morning Combo", "price": 8000, "description": "Eggs, home fries, fruits, sausage or bacon, toast with choice of juice, tea or coffee" },
+            { "name": "Breakfast sandwich combo", "price": 7000, "description": "Eggs and cheese sandwich with choice of bacon or sausage served with home fries or fruits" },
+            { "name": "Steak & Egg", "price": 7000, "description": "Eggs, steak, salsa served with home fries" },
+            { "name": "Breakfast burrito", "price": 7000, "description": "Scrambled eggs, cheese, peppers, tomatoes wrapped in tortilla served with home fries and salsa" }
+          ]
+        },
+        {
+          "id": "omelets",
+          "title": "Omelets",
+          "items": [
+            { "name": "Plain Omelet", "price": 4000 },
+            { "name": "Special Omelet", "price": 5000 },
+            { "name": "Spanish Omelet", "price": 4500, "description": "Served with home fries and toast" },
+            { "name": "Spicy omelet", "price": 5500, "description": "Sausage, onions, cheese, tomatoes, and chili served with home fries and toast" },
+            { "name": "Chicken Spinach omelet", "price": 5500 }
+          ]
+        },
+        {
+          "id": "soups",
+          "title": "Soups",
+          "items": [
+            { "name": "Chicken Noodle Soup", "price": 5000 },
+            { "name": "Mushroom Soup", "price": 4500 },
+            { "name": "Vegetable Soup", "price": 4000 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lunch-dinner",
+      "title": "Lunch & Dinner",
+      "categories": [
+        {
+          "id": "salads",
+          "title": "Salads",
+          "items": [
+            { "name": "Fruit Salad", "price": 4500 },
+            { "name": "Garden salads", "price": 4000 },
+            { "name": "Caesar Salad", "price": 4500 },
+            { "name": "Caesar salad with chicken", "price": 5500 },
+            { "name": "Feels salad", "price": 6000 },
+            { "name": "Tuna salad", "price": 6000 }
+          ]
+        },
+        {
+          "id": "quick-bites",
+          "title": "Quick Bites",
+          "items": [
+            { "name": "Meat balls (3pcs)", "price": 3500 },
+            { "name": "Cheesy sausage", "price": 4000 },
+            { "name": "Chapatti (2pcs)", "price": 1500 },
+            { "name": "Veggie Panini", "price": 2500 },
+            { "name": "Spring Roll", "price": 2500 }
+          ]
+        },
+        {
+          "id": "chips",
+          "title": "Chips",
+          "items": [
+            { "name": "Plain chips", "price": 3000 },
+            { "name": "Chips masala", "price": 3500 },
+            { "name": "Plantains", "price": 3500 },
+            { "name": "Mushroom chips", "price": 4000 },
+            { "name": "Chips & Sausage", "price": 4500 },
+            { "name": "Minced meat & chips", "price": 6000 }
+          ]
+        },
+        {
+          "id": "sandwiches",
+          "title": "Sandwiches",
+          "note": "Served with your choice of steamed vegetables, chips or plantains",
+          "items": [
+            { "name": "Chicken pesto sandwich", "price": 6500 },
+            { "name": "Chicken tramezzini", "price": 6500 },
+            { "name": "Chicken cheddar sandwich", "price": 6000 },
+            { "name": "BBQ chicken sandwich", "price": 6500 },
+            { "name": "Veggie sandwich", "price": 5000 },
+            { "name": "Croque Monsieur", "price": 6000 },
+            { "name": "Tuna sandwich", "price": 6500 },
+            { "name": "Club sandwich", "price": 6500 },
+            { "name": "Croque madame", "price": 6500 }
+          ]
+        },
+        {
+          "id": "wraps",
+          "title": "Wraps",
+          "note": "Served with your choice of salads or chips",
+          "items": [
+            { "name": "Chicken avocado wrap", "price": 5500 },
+            { "name": "Chicken pepper wrap", "price": 6500 },
+            { "name": "Spicy chicken wrap", "price": 6500 },
+            { "name": "Chicken BBQ wrap", "price": 6500 }
+          ]
+        },
+        {
+          "id": "burgers",
+          "title": "Burgers",
+          "note": "Served with your choice of salads or chips",
+          "items": [
+            { "name": "Beef burger", "price": 6000 },
+            { "name": "Cheese burger", "price": 6500 },
+            { "name": "Bacon cheese burger", "price": 7500 },
+            { "name": "Chicken burger", "price": 6000 },
+            { "name": "Chicken cheese burger", "price": 6500 },
+            { "name": "King's burger", "price": 7500 },
+            { "name": "Veggie burger", "price": 5000 },
+            { "name": "Veggie cheese burger", "price": 5500 },
+            { "name": "Egg wood burger", "price": 7000 }
+          ]
+        },
+        {
+          "id": "mexican",
+          "title": "Mexican Specialties",
+          "items": [
+            { "name": "Beef quesadilla", "price": 6000, "group": "Quesadillas", "description": "Served with guacamole and salsa" },
+            { "name": "Chicken quesadilla", "price": 6500, "group": "Quesadillas", "description": "Served with guacamole and salsa" },
+            { "name": "Beef fajita", "price": 7000, "group": "Fajitas Platter", "description": "Served with Mexican rice, chips, salsa and guacamole" },
+            { "name": "Chicken fajita", "price": 7000, "group": "Fajitas Platter", "description": "Served with Mexican rice, chips, salsa and guacamole" }
+          ]
+        },
+        {
+          "id": "chicken-lovers",
+          "title": "Chicken Lovers",
+          "items": [
+            { "name": "¼ chicken with chips & salsa", "price": 6000 },
+            { "name": "Chicken wings with chips and salsa", "variants": [ { "label": "5pcs", "price": 5500 }, { "label": "10pcs", "price": 10000 } ] },
+            { "name": "Chicken loaded fries", "price": 9000 },
+            { "name": "Special feels chicken", "price": 8000, "description": "Coconut chicken leg served with rice, avocado and cashew nuts sauce" },
+            { "name": "Grilled Chicken breast", "price": 7000, "description": "Served with chips & salads" },
+            { "name": "Chicken stroganoff", "price": 8000, "description": "Served with chips, rice & avocado" },
+            { "name": "Chicken curry", "price": 8000, "description": "Served with chips, rice & avocado" },
+            { "name": "Chicken biryani", "price": 8000 },
+            { "name": "Chicken Stew", "price": 7500 },
+            { "name": "Chicken Cordon bleu", "price": 8000 }
+          ]
+        },
+        {
+          "id": "beef",
+          "title": "Beef",
+          "note": "Served with chips & salad",
+          "items": [
+            { "name": "Grilled fillet steak", "price": 7500 },
+            { "name": "Beef pepper steak", "price": 8000, "description": "Served with chips, rice & avocado" },
+            { "name": "Beef stroganoff", "price": 8000 },
+            { "name": "African gatogo", "price": 7000 },
+            { "name": "Beef Stew", "price": 7000 },
+            { "name": "Beef liver", "price": 7000 }
+          ]
+        },
+        {
+          "id": "fish",
+          "title": "Fish",
+          "note": "Tilapia fish served with chips & salad",
+          "items": [
+            { "name": "Fish fingers", "price": 8000 },
+            { "name": "Grilled fish fillet", "price": 9000 },
+            { "name": "Breaded fish", "price": 9000 },
+            { "name": "Coconut fish curry", "price": 8500, "description": "Served with chips, rice & avocado" }
+          ]
+        },
+        {
+          "id": "pasta",
+          "title": "Pasta",
+          "items": [
+            { "name": "Chicken Alfredo", "price": 7500 },
+            { "name": "Feels carbonara", "price": 7000 },
+            { "name": "Chicken pasta", "price": 6500, "description": "Your choice of pesto or tomato sauce" },
+            { "name": "Napolitano pasta", "price": 7000 },
+            { "name": "Spaghetti Bolognese", "price": 6000 }
+          ]
+        },
+        {
+          "id": "others",
+          "title": "Others",
+          "items": [
+            { "name": "Share platter", "price": 25000, "description": "2 chicken legs, 2 beef steaks, 2 grilled fish served with pilau, chips and sauce" },
+            { "name": "Veggie curry", "price": 6500, "description": "Served with chips, rice & avocado" }
+          ]
+        },
+        {
+          "id": "sides",
+          "title": "Sides",
+          "items": [
+            { "name": "Tea bag", "price": 500 },
+            { "name": "Homefries", "price": 2000 },
+            { "name": "Sausages (2)", "price": 2500 },
+            { "name": "Guacamole", "price": 1000 },
+            { "name": "One Egg", "price": 800 },
+            { "name": "Ham", "price": 2000 },
+            { "name": "Salsa", "price": 1000 },
+            { "name": "Strawberries", "price": 1100 },
+            { "name": "Bacon", "price": 2500 },
+            { "name": "White rice", "price": 1500 },
+            { "name": "Avocado", "price": 1000 },
+            { "name": "Cheese", "price": 1000 }
+          ]
+        }
+      ]
+    }
+  ]
+}

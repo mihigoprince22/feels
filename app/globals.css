@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  /* Feels brand palette — sampled from the menu PDF (cream paper, chocolate ink) */
+  --color-cream: #efe9da;
+  --color-cream-soft: #e6dec9;
+  --color-cream-deep: #ddd3b8;
+  --color-chocolate: #46301f;
+  --color-chocolate-deep: #332214;
+  --color-espresso: #5f4832;
+  --color-leaf: #44582f;
+  /* Intro overlay backdrop (warm taupe from the typed-logo animation) */
+  --color-taupe: #c9c0b2;
+
+  --font-display: var(--font-abril), "Georgia", serif;
+  --font-body: var(--font-figtree), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-chocolate);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible focus states on the cream/chocolate palette */
+:focus-visible {
+  outline: 3px solid var(--color-chocolate);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Anchor targets clear the sticky navs */
+[id] {
+  scroll-margin-top: 7.5rem;
+}
+
+::selection {
+  background: var(--color-chocolate);
+  color: var(--color-cream);
+}
+
+/* Hide scrollbar on the horizontal category nav while keeping it scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---- Typed-logo intro overlay ---- */
+
+/* Returning visitors in the same session: hide the overlay before hydration
+   (a beforeInteractive script sets data-intro-seen from sessionStorage). */
+html[data-intro-seen] #feels-intro {
+  display: none;
+}
+
+@keyframes intro-caret-blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes intro-twinkle {
+  0%, 100% { opacity: 0.12; transform: scale(0.85); }
+  50% { opacity: 0.4; transform: scale(1); }
+}
+
+@keyframes intro-subtitle-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.intro-caret {
+  animation: intro-caret-blink 0.9s step-end infinite;
+}
+
+.intro-sparkle {
+  animation: intro-twinkle 1.6s ease-in-out infinite;
+}
+
+.intro-subtitle-enter {
+  animation: intro-subtitle-in 0.4s ease-out both;
+}
+
+#feels-intro {
+  transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+}
+
+#feels-intro.intro-exit {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-caret,
+  .intro-sparkle,
+  .intro-subtitle-enter {
+    animation: none;
+  }
+  #feels-intro {
+    transition: opacity 0.4s ease-out;
+  }
+  #feels-intro.intro-exit {
+    transform: none;
+  }
+}
