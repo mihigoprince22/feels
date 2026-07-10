@@ -47,8 +47,8 @@ export const site = {
   mapsEmbed:
     "https://www.google.com/maps?q=Feels+Coffee,+KG+628+St,+Kigali,+Rwanda&z=16&output=embed",
 
-  // TODO_DOMAIN — set the production domain once registered
-  url: "https://feels-website.vercel.app",
+  // Live Vercel deployment — update if a custom domain is added later
+  url: "https://feels-one.vercel.app",
 
   // TODO_FACEBOOK_URL / TODO_X_URL — add if Feels has these profiles
 } as const;

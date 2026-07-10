@@ -3,7 +3,10 @@
 Every assumption, unverified fact, resolved inconsistency and placeholder in
 the Phase-1 site — with the exact questions to answer before sharing publicly.
 
-## ⚠️ PRICE RESOLUTIONS — confirm before going public
+## Price resolutions — ACCEPTED by owner 2026-07-10 (no further action)
+
+The owner has signed off on the prices as extracted; the items below stay as
+shipped. Kept for the record only.
 
 The menu PDF's text layer is internally inconsistent in the Liquor & Whisky
 column. Resolved using the clearly-aligned category-page values (verified at
@@ -42,7 +45,7 @@ but worth an owner sanity-check):
 | ~~TODO_MAPS_LINK~~ | `data/site.ts` (`mapsLink`) | **RESOLVED: https://share.google/d4pcBiAdSgdPb6r8L (owner, 2026-07-09)** | — |
 | Map embed | `data/site.ts` (`mapsEmbed`) + contact page | Keyless embed pinned by business query ("Feels Coffee, KG 628 St, Kigali") | Optional: official embed snippet from the Maps listing (Share → Embed a map) |
 | TODO_FACEBOOK_URL / TODO_X_URL | `data/site.ts` (comment only — not rendered) | Omitted from site & schema | Do these profiles exist? |
-| TODO_DOMAIN | `data/site.ts` (`url`) | `https://feels-website.vercel.app` | Production domain (affects sitemap, OG URLs, JSON-LD) |
+| ~~TODO_DOMAIN~~ | `data/site.ts` (`url`) | **RESOLVED: https://feels-one.vercel.app (2026-07-10)** | Update again only if a custom domain is added |
 
 Nothing invented: no reviews, no awards, no Facebook/X links are shown anywhere.
 
@@ -107,11 +110,11 @@ Nothing invented: no reviews, no awards, no Facebook/X links are shown anywhere.
 
 ## Questions needing answers (summary)
 
-1. Jack Daniel bottle 85,000 — correct?
-2. Chivas Regal shot 5,000 / bottle 90,000 — correct?
-3. Pancake 7,000 / Crêpes 5,000 — correct?
+1. ~~Jack Daniel bottle 85,000~~ — accepted as shipped (2026-07-10)
+2. ~~Chivas Regal shot 5,000 / bottle 90,000~~ — accepted as shipped (2026-07-10)
+3. ~~Pancake 7,000 / Crêpes 5,000~~ — accepted as shipped (2026-07-10)
 4. Address + landmark exact? Hours exact?
 5. Real Google Maps place link (and exact pin coordinates)?
-6. Production domain? Facebook/X profiles to add?
+6. ~~Production domain~~ (feels-one.vercel.app, 2026-07-10) — Facebook/X profiles still open if they exist
 7. Does "Blackberry Coffee" exist as a menu item?
 8. Real logo files + any hi-res photography for the swap list?
