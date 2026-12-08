@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Abril_Fatface, Figtree } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyCtaBar from "@/components/StickyCtaBar";
-import IntroOverlay from "@/components/IntroOverlay";
+import FeelsIntroVideo from "@/components/FeelsIntroVideo";
+import { FeelsThemeProvider, THEME_INIT_SCRIPT } from "@/components/FeelsThemeProvider";
 import { site } from "@/data/site";
 import { images } from "@/data/images";
 
@@ -43,6 +44,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F1EA" },
+    { media: "(prefers-color-scheme: dark)", color: "#2A1911" },
+  ],
+};
+
 // Restaurant schema. NOTE: address + hours are pending owner confirmation
 // (see DECISIONS.md). Geo is Rugando-area approximate — replace with exact
 // coordinates from the Google Maps place page (TODO_MAPS_LINK).
@@ -55,7 +63,7 @@ const jsonLd = {
   url: site.url,
   telephone: "+250791938496",
   servesCuisine: ["Coffee", "Rwandan", "European", "American", "Fusion"],
-  priceRange: "RWF 500 - 25,000",
+  priceRange: "RWF 1,000 - 250,000",
   address: {
     "@type": "PostalAddress",
     streetAddress: `${site.address.street}, ${site.address.area}`,
@@ -86,22 +94,21 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${abril.variable} ${figtree.variable}`} suppressHydrationWarning>
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        {/* Anti-FOWT: resolve Day/Night (URL > saved pref > Kigali clock) before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
-        {/* Pre-hydration: hide the intro for visitors who already saw it this session */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(sessionStorage.getItem('feels-intro-seen'))document.documentElement.setAttribute('data-intro-seen','')}catch(e){}",
-          }}
-        />
-        <IntroOverlay />
+        <FeelsThemeProvider>
+        <FeelsIntroVideo />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-chocolate focus:px-4 focus:py-2 focus:text-cream"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-btn-primary focus:px-4 focus:py-2 focus:text-btn-primary-text"
         >
           Skip to content
         </a>
@@ -109,6 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <StickyCtaBar />
+        </FeelsThemeProvider>
       </body>
     </html>
   );

@@ -1,16 +1,138 @@
 @import "tailwindcss";
 
-@theme {
-  /* Feels brand palette — sampled from the menu PDF (cream paper, chocolate ink) */
-  --color-cream: #efe9da;
-  --color-cream-soft: #e6dec9;
-  --color-cream-deep: #ddd3b8;
-  --color-chocolate: #46301f;
-  --color-chocolate-deep: #332214;
-  --color-espresso: #5f4832;
+/* ============================================================================
+   Feels Adaptive Day / Night Design Tokens
+   Synchronized with Kigali time (Africa/Kigali, UTC+2):
+     - Day Mode   (08:00 – 17:59): Warm Morning Terrace Cream (#F6F1EA)
+     - Night Mode (18:00 – 07:59): Deep Candlelit Espresso Brown (#2A1911 / #3B2418)
+   Accent tokens sampled directly from printed FEELS MENU.pdf:
+     - Day Terracotta Heading Ink: #A3301C (>= 5.6:1 contrast on cream surfaces)
+     - Night Golden Menu Banner:   #ECC845 (>= 7.6:1 contrast on espresso surfaces)
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Day palette defaults */
+  --bg-primary: #F6F1EA;
+  --bg-surface: #EDE4D8;
+  --bg-elevated: #FFFFFF;
+  --text-primary: #3B2418;
+  --text-muted: #6E5346;
+  --border-subtle: #DFD3C3;
+  --btn-primary-bg: #3B2418;
+  --btn-primary-hover: #2A1911;
+  --btn-primary-text: #F6F1EA;
+  --bg-footer: #3B2418;
+  --text-on-footer: #F6F1EA;
+  --text-on-footer-muted: #DFD3C3;
+  --feels-accent: #A3301C;
+  --feels-accent-text: #F6F1EA;
+  --intro-bg: #F6F1EA;
+
+  /* No-JS fallback: respect OS dark preference if inline script never ran */
+  @media (prefers-color-scheme: dark) {
+    --bg-primary: #2A1911;
+    --bg-surface: #3B2418;
+    --bg-elevated: #492E20;
+    --text-primary: #F6F1EA;
+    --text-muted: #CBB9A8;
+    --border-subtle: #543728;
+    --btn-primary-bg: #E8C9A0;
+    --btn-primary-hover: #F3DEC0;
+    --btn-primary-text: #2A1911;
+    --bg-footer: #1B100B;
+    --text-on-footer: #F6F1EA;
+    --text-on-footer-muted: #CBB9A8;
+    --feels-accent: #ECC845;
+    --feels-accent-text: #2A1911;
+    --intro-bg: #3B2418;
+  }
+
+  accent-color: var(--feels-accent);
+  scrollbar-color: var(--text-muted) var(--bg-surface);
+}
+
+:root[data-theme="day"],
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --bg-primary: #F6F1EA;
+  --bg-surface: #EDE4D8;
+  --bg-elevated: #FFFFFF;
+  --text-primary: #3B2418;
+  --text-muted: #6E5346;
+  --border-subtle: #DFD3C3;
+  --btn-primary-bg: #3B2418;
+  --btn-primary-hover: #2A1911;
+  --btn-primary-text: #F6F1EA;
+  --bg-footer: #3B2418;
+  --text-on-footer: #F6F1EA;
+  --text-on-footer-muted: #DFD3C3;
+  --feels-accent: #A3301C;
+  --feels-accent-text: #F6F1EA;
+  --intro-bg: #F6F1EA;
+}
+
+:root[data-theme="night"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --bg-primary: #2A1911;
+  --bg-surface: #3B2418;
+  --bg-elevated: #492E20;
+  --text-primary: #F6F1EA;
+  --text-muted: #CBB9A8;
+  --border-subtle: #543728;
+  --btn-primary-bg: #E8C9A0;
+  --btn-primary-hover: #F3DEC0;
+  --btn-primary-text: #2A1911;
+  --bg-footer: #1B100B;
+  --text-on-footer: #F6F1EA;
+  --text-on-footer-muted: #CBB9A8;
+  --feels-accent: #ECC845;
+  --feels-accent-text: #2A1911;
+  --intro-bg: #3B2418;
+}
+
+/* Legacy WebKit scrollbar fallback for browsers without standard scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-surface);
+  }
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-btn-primary: var(--btn-primary-bg);
+  --color-btn-primary-hover: var(--btn-primary-hover);
+  --color-btn-primary-text: var(--btn-primary-text);
+  --color-bg-footer: var(--bg-footer);
+  --color-footer-text: var(--text-on-footer);
+  --color-footer-muted: var(--text-on-footer-muted);
+  --color-feels-accent: var(--feels-accent);
+  --color-feels-accent-text: var(--feels-accent-text);
+  --color-intro-bg: var(--intro-bg);
+
+  /* Mapped legacy tokens so any utility references adapt seamlessly */
+  --color-cream: var(--bg-primary);
+  --color-cream-soft: var(--bg-surface);
+  --color-cream-deep: var(--border-subtle);
+  --color-chocolate: var(--text-primary);
+  --color-chocolate-deep: var(--bg-footer);
+  --color-espresso: var(--text-muted);
   --color-leaf: #44582f;
-  /* Intro overlay backdrop (warm taupe from the typed-logo animation) */
-  --color-taupe: #c9c0b2;
+  --color-taupe: var(--intro-bg);
 
   --font-display: var(--font-abril), "Georgia", serif;
   --font-body: var(--font-figtree), system-ui, sans-serif;
@@ -18,20 +140,47 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
 }
 
 body {
-  background-color: var(--color-cream);
-  color: var(--color-chocolate);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Visible focus states on the cream/chocolate palette */
+/* Smooth 300ms color transitions after initial paint (never transitions scrollbar-color) */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme-ready] body,
+  html[data-theme-ready] header,
+  html[data-theme-ready] footer,
+  html[data-theme-ready] section,
+  html[data-theme-ready] nav,
+  html[data-theme-ready] article,
+  html[data-theme-ready] aside,
+  html[data-theme-ready] div,
+  html[data-theme-ready] a,
+  html[data-theme-ready] button,
+  html[data-theme-ready] p,
+  html[data-theme-ready] span,
+  html[data-theme-ready] h1,
+  html[data-theme-ready] h2,
+  html[data-theme-ready] h3,
+  html[data-theme-ready] h4,
+  html[data-theme-ready] li {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* High-contrast visible focus states in both Day & Night modes */
 :focus-visible {
-  outline: 3px solid var(--color-chocolate);
-  outline-offset: 2px;
-  border-radius: 2px;
+  outline: 3px solid var(--feels-accent);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 /* Anchor targets clear the sticky navs */
@@ -40,8 +189,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-chocolate);
-  color: var(--color-cream);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
 }
 
 /* Hide scrollbar on the horizontal category nav while keeping it scrollable */
@@ -52,59 +201,37 @@ body {
   display: none;
 }
 
-/* ---- Typed-logo intro overlay ---- */
+/* ---- Time-Scheduled Day/Night Intro Video Overlay ---- */
 
-/* Returning visitors in the same session: hide the overlay before hydration
-   (a beforeInteractive script sets data-intro-seen from sessionStorage). */
+/* Returning visitors in the same session: hide the overlay before hydration */
 html[data-intro-seen] #feels-intro {
   display: none;
-}
-
-@keyframes intro-caret-blink {
-  0%, 45% { opacity: 1; }
-  50%, 95% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-@keyframes intro-twinkle {
-  0%, 100% { opacity: 0.12; transform: scale(0.85); }
-  50% { opacity: 0.4; transform: scale(1); }
-}
-
-@keyframes intro-subtitle-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.intro-caret {
-  animation: intro-caret-blink 0.9s step-end infinite;
-}
-
-.intro-sparkle {
-  animation: intro-twinkle 1.6s ease-in-out infinite;
-}
-
-.intro-subtitle-enter {
-  animation: intro-subtitle-in 0.4s ease-out both;
 }
 
 #feels-intro {
   transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
 }
 
+/* Pre-hydration poster: show only the one matching the resolved theme */
+.intro-poster-night {
+  display: none;
+}
+:root[data-theme="night"] .intro-poster-night {
+  display: block;
+}
+:root[data-theme="night"] .intro-poster-day {
+  display: none;
+}
+
 #feels-intro.intro-exit {
   opacity: 0;
-  transform: translateY(-24px);
+  transform: translateY(-20px);
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-caret,
-  .intro-sparkle,
-  .intro-subtitle-enter {
-    animation: none;
-  }
   #feels-intro {
-    transition: opacity 0.4s ease-out;
+    transition: opacity 0.35s ease-out;
   }
   #feels-intro.intro-exit {
     transform: none;

@@ -11,7 +11,7 @@ export default function StickyCtaBar() {
     { href: directionsHref(), label: "Directions", external: true },
   ];
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-chocolate/15 bg-chocolate text-cream lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-footer-text/15 bg-bg-footer text-footer-text lg:hidden">
       <nav className="mx-auto flex max-w-lg" aria-label="Quick actions">
         {actions.map((a, i) => (
           <a
@@ -19,7 +19,7 @@ export default function StickyCtaBar() {
             href={a.href}
             {...(a.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className={`flex min-h-14 flex-1 items-center justify-center text-[15px] font-semibold ${
-              i > 0 ? "border-l border-cream/20" : ""
+              i > 0 ? "border-l border-footer-text/20" : ""
             }`}
           >
             {a.label}

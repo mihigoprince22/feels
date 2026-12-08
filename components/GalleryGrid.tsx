@@ -63,7 +63,7 @@ export default function GalleryGrid() {
           role="dialog"
           aria-modal="true"
           aria-label={current.alt}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-chocolate-deep/95 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B100B]/95 p-4"
           onClick={close}
         >
           <div className="relative max-h-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
@@ -75,13 +75,13 @@ export default function GalleryGrid() {
               sizes="100vw"
               className="max-h-[80vh] w-auto rounded-xl object-contain"
             />
-            <p className="mt-3 text-center text-sm text-cream/90">{current.alt}</p>
+            <p className="mt-3 text-center text-sm text-[#F6F1EA]/90">{current.alt}</p>
             <div className="mt-4 flex items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Previous photo"
-                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-cream/60 text-2xl text-cream hover:border-cream"
+                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#F6F1EA]/60 text-2xl text-[#F6F1EA] hover:border-[#F6F1EA]"
               >
                 ←
               </button>
@@ -89,7 +89,7 @@ export default function GalleryGrid() {
                 type="button"
                 onClick={close}
                 aria-label="Close photo viewer"
-                className="flex min-h-12 items-center rounded-full border-2 border-cream/60 px-6 font-semibold text-cream hover:border-cream"
+                className="flex min-h-12 items-center rounded-full border-2 border-[#F6F1EA]/60 px-6 font-semibold text-[#F6F1EA] hover:border-[#F6F1EA]"
               >
                 Close
               </button>
@@ -97,7 +97,7 @@ export default function GalleryGrid() {
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Next photo"
-                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-cream/60 text-2xl text-cream hover:border-cream"
+                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#F6F1EA]/60 text-2xl text-[#F6F1EA] hover:border-[#F6F1EA]"
               >
                 →
               </button>

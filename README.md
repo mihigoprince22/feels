@@ -18,7 +18,10 @@ npm run build      # production build → static site in out/
 
 | What | File |
 |---|---|
-| Menu items, prices, descriptions | `data/menu.json` (prices are plain numbers; the site renders "3,500 RWF") |
+| Menu items, prices, descriptions, Hot/Cold & Shot/Bottle columns, Wine Menu | `data/menu.json` (prices are plain numbers; dual columns use `"columns"` + `"prices"`) |
+| Printed Menu PDF (embedded & downloadable at the end of `/menu/`) | `public/menu/feels-menu-web.pdf` (fast 4 MB inline preview) & `public/menu/feels-menu.pdf` (full-resolution download) |
+| Time-scheduled Day & Night intro videos (`08:00–17:59` / `18:00–07:59` Kigali) | `public/video/feels-intro-day.mp4` & `public/video/feels-intro-night.mp4` (+ `feels-intro-poster-*.jpg`) |
+| Day / Night theme palette tokens | `app/globals.css` (`--bg-primary`, `--bg-surface`, `--text-primary`, `--feels-accent`, etc.) |
 | Photos (swap/replace) | `public/images/…` + `data/images.ts` — see IMAGE-UPGRADE-LIST.md for the 3-step swap |
 | Address, hours, phone, WhatsApp message, Instagram, map & domain | `data/site.ts` |
 | Home-page "House favourites" cards | `app/page.tsx` (`highlights` array) |

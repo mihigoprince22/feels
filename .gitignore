@@ -6,5 +6,6 @@ out/
 next-env.d.ts
 .DS_Store
 
-# Never ship reference videos (third-party watermark)
+# Never ship root reference videos (allow official intro videos in public/video/)
 *.mp4
+!public/video/*.mp4

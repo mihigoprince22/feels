@@ -18,7 +18,7 @@ export default function AboutPage() {
           <h1 className="font-display text-4xl sm:text-5xl">
             Where every bite and sip feels like home
           </h1>
-          <div className="mt-6 space-y-5 text-lg leading-relaxed text-espresso">
+          <div className="mt-6 space-y-5 text-lg leading-relaxed text-text-muted">
             <p>
               Feels sits on a quiet green corner of {site.address.area}, Kigali —
               part coffee studio, part kitchen, all comfort. Look for the little
@@ -27,15 +27,15 @@ export default function AboutPage() {
             </p>
             <p>
               Days here start slow: single-origin espresso, African tea in the
-              shade, a Rolex or eggs and croissant while the laptop hums along on
+              shade, a Rolex or a Classic Breakfast while the laptop hums along on
               reliable Wi-Fi. Our kitchen cooks across borders without fuss —
-              chapatti and plantains next to fajitas, croque madame beside
+              chapati and plantains next to fajitas, bacon cheese burgers beside
               coconut fish curry — because home tastes different for everyone
               who walks in.
             </p>
             <p>
               When the light goes soft, the terrace strings on its fairy lights.
-              Candles come out, glasses fill, and the Share Platter lands in the
+              Candles come out, glasses fill, and the Signature Platter lands in the
               middle of the table. Slip into serenity — stay for one more cup,
               one more story.
             </p>
@@ -45,13 +45,13 @@ export default function AboutPage() {
               href={whatsappHref()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center rounded-full bg-chocolate px-7 font-semibold text-cream transition-colors hover:bg-chocolate-deep"
+              className="inline-flex min-h-12 items-center rounded-full bg-btn-primary px-7 font-semibold text-btn-primary-text transition-colors hover:bg-btn-primary-hover"
             >
               Book a table
             </a>
             <Link
               href="/gallery/"
-              className="inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-7 font-semibold transition-colors hover:bg-cream-soft"
+              className="inline-flex min-h-12 items-center rounded-full border-2 border-text-primary px-7 font-semibold transition-colors hover:bg-bg-surface"
             >
               See the space
             </Link>

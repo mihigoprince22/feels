@@ -11,7 +11,7 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 md:pt-14">
       <h1 className="font-display text-4xl sm:text-5xl">Find Us</h1>
-      <p className="mt-3 max-w-xl text-lg text-espresso">
+      <p className="mt-3 max-w-xl text-lg text-text-muted">
         We’re on the green side of {site.address.area} — come for breakfast,
         stay until the candles come out.
       </p>
@@ -20,12 +20,12 @@ export default function ContactPage() {
         <div className="space-y-8">
           <div>
             <h2 className="font-display text-2xl">Address</h2>
-            <address className="mt-2 not-italic text-lg text-espresso">
+            <address className="mt-2 not-italic text-lg text-text-muted">
               <a
                 href={directionsHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline underline-offset-4 hover:text-chocolate"
+                className="underline underline-offset-4 hover:text-text-primary"
               >
                 {site.address.street}, {site.address.area}, {site.address.city},{" "}
                 {site.address.country}
@@ -37,7 +37,7 @@ export default function ContactPage() {
               href={directionsHref()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-6 font-semibold transition-colors hover:bg-cream-soft"
+              className="mt-4 inline-flex min-h-12 items-center rounded-full border-2 border-text-primary px-6 font-semibold transition-colors hover:bg-bg-surface"
             >
               Get directions
             </a>
@@ -45,12 +45,12 @@ export default function ContactPage() {
 
           <div>
             <h2 className="font-display text-2xl">Hours</h2>
-            <p className="mt-2 text-lg text-espresso">{site.hours.label}</p>
+            <p className="mt-2 text-lg text-text-muted">{site.hours.label}</p>
           </div>
 
           <div>
             <h2 className="font-display text-2xl">Book a table</h2>
-            <p className="mt-2 text-espresso">
+            <p className="mt-2 text-text-muted">
               Message us on WhatsApp with your name, date, time and number of
               guests — we’ll confirm right away.
             </p>
@@ -59,13 +59,13 @@ export default function ContactPage() {
                 href={whatsappHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center rounded-full bg-chocolate px-7 font-semibold text-cream transition-colors hover:bg-chocolate-deep"
+                className="inline-flex min-h-12 items-center rounded-full bg-btn-primary px-7 font-semibold text-btn-primary-text transition-colors hover:bg-btn-primary-hover"
               >
                 WhatsApp us
               </a>
               <a
                 href={site.phoneHref}
-                className="inline-flex min-h-12 items-center rounded-full border-2 border-chocolate px-7 font-semibold transition-colors hover:bg-cream-soft"
+                className="inline-flex min-h-12 items-center rounded-full border-2 border-text-primary px-7 font-semibold transition-colors hover:bg-bg-surface"
               >
                 {site.phone}
               </a>
@@ -86,7 +86,7 @@ export default function ContactPage() {
         </div>
 
         <div>
-          <div className="overflow-hidden rounded-3xl border border-chocolate/15">
+          <div className="overflow-hidden rounded-3xl border border-border-subtle">
             <iframe
               src={site.mapsEmbed}
               title="Map of Feels Coffee, KG 628 St, Rugando, Kigali"
@@ -97,7 +97,7 @@ export default function ContactPage() {
               className="h-[420px] w-full border-0 md:h-[520px]"
             />
           </div>
-          <p className="mt-2 text-sm text-espresso">
+          <p className="mt-2 text-sm text-text-muted">
             <a
               href={directionsHref()}
               target="_blank"
